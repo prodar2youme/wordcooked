@@ -399,7 +399,7 @@ S.pans.forEach((p,i)=>add(1.15+i*1.1,-4.65,()=>{
  if(p.fire)return me.hold&&me.hold.t==='ext'&&['꾹 눌러 끄기',()=>{},i+1];
  if(p.t<0)return !me.hold&&['굽기',()=>{p.at=T();say(p.l+'를 굽는 동안 접시를 준비하세요. 초록이 되면 담아요.');}];
  return p.t>=COOK&&empty()&&['담기',()=>{me.hold.l=p.l;p.at=0;say(p.l+'가 다 익었어요!');}];},
- ()=>p.fire?'불이에요! 가스레인지 옆 소화기를 가져오세요.':p.t<0?'모음은 빈손으로 와서 먼저 구워요.':p.t<COOK?'아직 익는 중이에요.':'다 익었어요. 빈 접시를 가져오세요.'));
+ ()=>p.fire?'화재 발생! 가스레인지 옆 소화기를 가져오세요.':p.t<0?'모음은 빈손으로 와서 먼저 구워요.':p.t<COOK?'아직 익는 중이에요.':'다 익었어요. 빈 접시를 가져오세요.'));
 [0,1].forEach(i=>add(1.8+i*1.1,0,()=>{const b=S.boards[i];
  if(!b)return me.hold&&me.hold.t==='raw'&&['올리기',()=>{S.boards[i]={l:me.hold.l,n:0};me.hold=null;say('버튼을 세 번 눌러 썰어요.');}];
  if(b.n<3)return !me.hold&&['썰기',()=>{b.n++;me.busy=.25;me.job=['CHOP',b.n/3];if(b.n===3)say('다 썰었어요. 접시에 담으세요.');}];
